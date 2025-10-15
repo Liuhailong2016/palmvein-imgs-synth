@@ -1,0 +1,18 @@
+
+model:
+  backbone: densenet161_se_dropblock   # name kept for compatibility; actual model is a tiny CNN here
+  in_channels: 2
+  embedding_dim: 64
+  arcface: { margin: 0.2, scale: 16 }
+trainer:
+  epochs_pretrain: 3
+  epochs_finetune: 0
+  optimizer: adam
+  lr: 1.0e-3
+  batch_size: 32
+data:
+  synth_roots: [ outputs/p1 ]
+  channels: [I, D]
+  num_workers: 0
+evaluation:
+  fars: [1.0e-3, 1.0e-4]
